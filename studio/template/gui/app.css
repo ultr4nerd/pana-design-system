@@ -1,0 +1,16 @@
+/* Layout only. Colors, type and components come from the design system
+   (design/pana.css, written by `studio design`); see design/DESIGN.md and docs/design.md. */
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--pana-color-background-body); }
+/* The page column (docs/design.md, Page layout): 624px centered, 16px sides on phones and 32px from
+   600px up, sections 24px apart. On phones the trick ends where Pana's chat composer starts, under a
+   short fade: the 112px at the bottom let the last item scroll clear of it. */
+#view { box-sizing: border-box; max-width: 624px; margin: 0 auto; padding: 24px 16px 112px; outline: none; }
+@media (min-width: 600px) { #view { padding-inline: 32px; } }
+#view > * + * { margin-top: 24px; }
+.skeleton { display: grid; gap: var(--pana-space-2); }
+.detail { display: grid; gap: var(--pana-space-2); }
+.detail > * { margin: 0; }
+.detail .actions { margin-top: var(--pana-space-5); }
+.muted { color: var(--pana-color-text-secondary); }
+.error { color: var(--pana-color-danger); }
